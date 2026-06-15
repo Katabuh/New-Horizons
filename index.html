@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Новые Горизонты | Бронирование билетов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefcf5;
+            color: #1e2a2f;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            background: #ffffffea;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e9e5da;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c6e49, #d4a373);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c3e2f;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        nav a:hover, nav a.active {
+            color: #bc6c25;
+        }
+        .auth-btn {
+            background: #2c6e49;
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .auth-btn:hover {
+            background: #1f5236;
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .active-page {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero {
+            background: linear-gradient(107deg, #dfe7d9 0%, #f3efdf 100%);
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .hero .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3rem 24px;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-family: 'Playfair Display', serif;
+            color: #2d4a22;
+        }
+        .btn-primary {
+            background: #bc6c25;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: #9c551e;
+            transform: translateY(-3px);
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 32px;
+            animation: subtleFloat 4s ease-in-out infinite;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+        }
+        @keyframes subtleFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        .about-section {
+            background: white;
+            border-radius: 48px;
+            margin: 2rem 0;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        }
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1.2;
+        }
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c5234;
+        }
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+        .services-list li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .services-list i {
+            color: #bc6c25;
+            width: 24px;
+        }
+        .about-img {
+            flex: 0.8;
+            text-align: center;
+        }
+        .about-img img {
+            width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            transition: transform 0.4s;
+        }
+        .about-img img:hover {
+            transform: scale(1.02);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            margin: 2rem 0 1rem;
+            color: #2c5234;
+        }
+        .booking-section {
+            background: #f7f3ea;
+            border-radius: 48px;
+            margin: 2rem 0;
+            padding: 2rem;
+        }
+        .booking-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 180px;
+            position: relative;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 28px;
+            border: 1px solid #ddd6c8;
+            background: #fefcf8;
+            transition: 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #bc6c25;
+            box-shadow: 0 0 0 3px rgba(188,108,37,0.1);
+        }
+        .error-input {
+            border-color: #c05e3a !important;
+            background-color: #fff8f6;
+        }
+        .error-message {
+            color: #c05e3a;
+            font-size: 0.75rem;
+            margin-top: 4px;
+            margin-left: 12px;
+            display: block;
+        }
+        button[type="submit"] {
+            background: #2c6e49;
+            width: 100%;
+            padding: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: #1f5236;
+        }
+        .message-box {
+            text-align: center;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 60px;
+        }
+        footer {
+            background: #1e2a1c;
+            color: #dad7c0;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-radius: 40px 40px 0 0;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .footer-grid i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #d4a373;
+        }
+        .contact-owner {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #ddd6c8;
+            font-size: 1rem;
+            color: #2c5234;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 2rem;
+            position: relative;
+            animation: fadeInUp 0.3s;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .admin-table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 28px;
+            padding: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .admin-table th, .admin-table td {
+            border: 1px solid #e2e0d4;
+            padding: 12px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .admin-table th {
+            background-color: #f1efe5;
+            font-weight: 700;
+            color: #2c5234;
+        }
+        .delete-btn {
+            background: #c05e3a;
+            color: white;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .delete-btn:hover {
+            background: #a04526;
+        }
+        .logout-btn {
+            background: #6c757d;
+            margin-left: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .header-flex { flex-direction: column; align-items: stretch; }
+            .hero .container { flex-direction: column; text-align: center; }
+            .about-grid { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-flex">
+        <div class="logo" data-page="home">Новые Горизонты <span>✈ travel</span></div>
+        <nav>
+            <ul>
+                <li><a data-page="home" class="nav-link active">Главная</a></li>
+                <li><a data-page="booking" class="nav-link">Бронирование билетов</a></li>
+                <li><a data-page="contacts" class="nav-link">Контакты</a></li>
+                <li id="adminNavItem" style="display: none;"><a data-page="admin" class="nav-link">Админ-панель</a></li>
+            </ul>
+        </nav>
+        <div>
+            <button id="authButton" class="auth-btn">Вход для админа</button>
+            <button id="logoutButton" class="auth-btn logout-btn" style="display: none;">Выйти</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Главная -->
+    <div id="home-page" class="page active-page">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>«Новые Горизонты»</h1>
+                    <p>Туристическое агентство, которое открывает мир заново. На рынке с <strong>25 июня 2019 года</strong>.</p>
+                    <button class="btn-primary" data-page="booking">Забронировать билеты</button>
+                </div>
+                <div class="hero-image">
+                    <img src="https://fs.tonkosti.ru/38/8f/388fnag3ks8wgs04ss0g4skgo.jpg" alt="Путешествие">
+                </div>
+            </div>
+        </section>
+        <div class="container">
+            <div class="about-section">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>О компании «Новые горизонты»</h2>
+                        <p>Это турагентство, специализирующееся на организации незабываемых путешествий. Мы предлагаем полный спектр услуг, включая:</p>
+                        <ul class="services-list">
+                            <li><i class="fas fa-umbrella-beach"></i> Подбор и бронирование туров (как стандартных, так и индивидуальных)</li>
+                            <li><i class="fas fa-plane"></i> Покупку авиабилетов</li>
+                            <li><i class="fas fa-car"></i> Организацию трансферов</li>
+                            <li><i class="fas fa-passport"></i> Оформление виз и страховок</li>
+                            <li><i class="fas fa-crown"></i> VIP-обслуживание</li>
+                            <li><i class="fas fa-map-marked-alt"></i> Экскурсионное сопровождение</li>
+                        </ul>
+                        <p>Мы поможем вам спланировать идеальный отдых, соответствующий вашим желаниям и бюджету.</p>
+                    </div>
+                    <div class="about-img">
+                        <img src="https://www.passion.ru/thumb/1280x720/smart/filters:quality(75)/imgs/2025/11/20/08/6929129/d449be00bca0ff1d75bfaaefe4b6bc63ebdb4764.jpg" alt="Морской берег">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА БРОНИРОВАНИЯ БИЛЕТОВ (с валидацией) -->
+    <div id="booking-page" class="page">
+        <div class="container">
+            <div class="booking-section">
+                <h2 class="section-title" style="margin-top:0;">🎫 Бронирование билетов</h2>
+                <p class="section-sub">Выберите направление, вид транспорта и заполните форму</p>
+                <div class="booking-form">
+                    <form id="ticketForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-city"></i> Город / Направление</label>
+                                <select id="destination" required>
+                                    <option value="" disabled selected>-- Выберите город --</option>
+                                    <option value="Сочи">Сочи</option>
+                                    <option value="Анапа">Анапа</option>
+                                    <option value="Турция (Анталья)">Турция (Анталья)</option>
+                                    <option value="Абхазия (Гагра)">Абхазия (Гагра)</option>
+                                    <option value="Калининград">Калининград</option>
+                                    <option value="Санкт-Петербург">Санкт-Петербург</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-bus"></i> Вид транспорта</label>
+                                <select id="transportType" required>
+                                    <option value="Самолет">✈ Самолет</option>
+                                    <option value="Поезд">🚆 Поезд</option>
+                                    <option value="Автобус">🚌 Автобус</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar-alt"></i> Дата поездки</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-users"></i> Количество пассажиров</label>
+                                <input type="number" id="passengers" min="1" max="20" value="1" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Полное имя</label>
+                                <input type="text" id="fullname" placeholder="Иванов Иван" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-phone-alt"></i> Телефон</label>
+                                <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                                <span class="error-message" id="phoneError" style="display: none;">Номер должен начинаться с +7 и содержать 11 цифр (например, +79001234567)</span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-envelope"></i> Email</label>
+                                <input type="email" id="email" placeholder="example@mail.ru" required>
+                                <span class="error-message" id="emailError" style="display: none;">Введите корректный email, содержащий символ @</span>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-comment-dots"></i> Пожелания</label>
+                                <input type="text" id="notes" placeholder="Дополнительная информация">
+                            </div>
+                        </div>
+                        <button type="submit">✅ ЗАБРОНИРОВАТЬ</button>
+                        <div id="formMessage" class="message-box" style="display: none;"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контакты -->
+    <div id="contacts-page" class="page">
+        <div class="container">
+            <h2 class="section-title">📞 Контакты</h2>
+            <div style="background: white; border-radius: 40px; padding: 2rem; margin: 2rem 0; text-align: center;">
+                <i class="fas fa-map-marker-alt" style="font-size: 2rem; color: #bc6c25;"></i>
+                <p style="font-size: 1.2rem; margin: 1rem 0;"><strong>Адрес:</strong> г. Орёл, ул. Грузовая, д. 123</p>
+                <i class="fas fa-phone-alt" style="font-size: 2rem; color: #bc6c25;"></i>
+                <p style="font-size: 1.2rem;"><strong>Тел.:</strong> +7 906 664-84-16</p>
+                <i class="fas fa-envelope" style="font-size: 2rem; color: #bc6c25; margin-top: 1rem;"></i>
+                <p><strong>Email:</strong> info@novye-gorizonty.ru</p>
+                <div class="contact-owner">
+                    <i class="fas fa-user-tie" style="font-size: 1.4rem; margin-right: 0.5rem; color: #bc6c25;"></i>
+                    <strong>Владелец агентства:</strong> Соломатина Наталья Викторовна
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Админ-панель -->
+    <div id="admin-page" class="page">
+        <div class="container">
+            <h2 class="section-title">👑 Админ-панель: все бронирования</h2>
+            <div class="admin-table-container">
+                <table class="admin-table" id="bookingsTable">
+                    <thead>
+                        <tr><th>ID</th><th>Город</th><th>Транспорт</th><th>ФИО</th><th>Телефон</th><th>Email</th><th>Кол-во чел.</th><th>Дата поездки</th><th>Пожелания</th><th>Дата заявки</th><th>Действие</th></tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <tr><td colspan="11">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Модалка входа -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h3>Вход для администратора</h3>
+        <form id="adminLoginForm">
+            <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required value="info@novye-gorizonty.ru"></div>
+            <div class="form-group"><label>Пароль</label><input type="password" id="loginPassword" required></div>
+            <button type="submit" style="margin-top: 1rem;">Войти</button>
+            <div id="loginError" style="color: red; margin-top: 0.5rem; display: none;">Неверный логин или пароль</div>
+        </form>
+        <div class="modal-buttons"><button class="close-modal" id="closeLoginModal">Закрыть</button></div>
+    </div>
+</div>
+
+<footer>
+    <div class="container footer-grid">
+        <div><h3>Новые Горизонты</h3><p>Турагентство с 2019 года</p><p>📍 г. Орёл, ул. Грузовая, д. 123</p><p>📞 +7 906 664-84-16</p></div>
+        <div><i class="fab fa-instagram"></i><i class="fab fa-telegram"></i><i class="fab fa-vk"></i><i class="fab fa-whatsapp"></i><p>© 2025 Все права защищены</p></div>
+    </div>
+</footer>
+
+<script>
+    // ---------- РАБОТА С ЗАКАЗАМИ (localStorage) ----------
+    let bookings = JSON.parse(localStorage.getItem('tourBookings')) || [];
+    function saveBookings() { localStorage.setItem('tourBookings', JSON.stringify(bookings)); }
+
+    function addBooking(booking) {
+        booking.id = Date.now();
+        booking.createdAt = new Date().toLocaleString();
+        bookings.push(booking);
+        saveBookings();
+    }
+
+    function deleteBooking(id) {
+        bookings = bookings.filter(b => b.id !== id);
+        saveBookings();
+        if (document.getElementById('admin-page').classList.contains('active-page')) renderAdminTable();
+    }
+
+    function renderAdminTable() {
+        const tbody = document.getElementById('bookingsTableBody');
+        if (!tbody) return;
+        if (bookings.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="11">Нет ни одного бронирования</td></tr>';
+            return;
+        }
+        tbody.innerHTML = '';
+        bookings.forEach(b => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = b.id;
+            row.insertCell(1).innerText = b.destination;
+            row.insertCell(2).innerText = b.transportType;
+            row.insertCell(3).innerText = b.fullname;
+            row.insertCell(4).innerText = b.phone;
+            row.insertCell(5).innerText = b.email;
+            row.insertCell(6).innerText = b.passengers;
+            row.insertCell(7).innerText = b.date;
+            row.insertCell(8).innerText = b.notes || '—';
+            row.insertCell(9).innerText = b.createdAt;
+            const delCell = row.insertCell(10);
+            const delBtn = document.createElement('button');
+            delBtn.innerText = 'Удалить';
+            delBtn.className = 'delete-btn';
+            delBtn.onclick = () => { if(confirm('Удалить заказ?')) deleteBooking(b.id); };
+            delCell.appendChild(delBtn);
+        });
+    }
+
+    // ---------- АДМИН АВТОРИЗАЦИЯ ----------
+    let isAdminLoggedIn = false;
+    const adminEmail = "info@novye-gorizonty.ru";
+    const adminPass = "admin123";
+
+    function updateAuthUI() {
+        const authBtn = document.getElementById('authButton');
+        const logoutBtn = document.getElementById('logoutButton');
+        const adminNav = document.getElementById('adminNavItem');
+        if (isAdminLoggedIn) {
+            authBtn.style.display = 'none';
+            logoutBtn.style.display = 'inline-block';
+            adminNav.style.display = 'list-item';
+        } else {
+            authBtn.style.display = 'inline-block';
+            logoutBtn.style.display = 'none';
+            adminNav.style.display = 'none';
+            if (document.getElementById('admin-page').classList.contains('active-page')) {
+                switchPage('home');
+            }
+        }
+    }
+
+    function adminLogin(email, pass) {
+        if (email === adminEmail && pass === adminPass) {
+            isAdminLoggedIn = true;
+            updateAuthUI();
+            closeLoginModal();
+            switchPage('admin');
+            renderAdminTable();
+            return true;
+        } else {
+            document.getElementById('loginError').style.display = 'block';
+            return false;
+        }
+    }
+
+    function adminLogout() {
+        isAdminLoggedIn = false;
+        updateAuthUI();
+        switchPage('home');
+    }
+
+    // Модалка логина
+    const loginModal = document.getElementById('loginModal');
+    function openLoginModal() { loginModal.style.display = 'flex'; }
+    function closeLoginModal() { loginModal.style.display = 'none'; document.getElementById('loginError').style.display = 'none'; }
+    document.getElementById('authButton').onclick = openLoginModal;
+    document.getElementById('logoutButton').onclick = adminLogout;
+    document.getElementById('closeLoginModal').onclick = closeLoginModal;
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const pwd = document.getElementById('loginPassword').value.trim();
+        adminLogin(email, pwd);
+    });
+
+    // ---------- НАВИГАЦИЯ ----------
+    function switchPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        const activePage = document.getElementById(`${pageId}-page`);
+        if (activePage) activePage.classList.add('active-page');
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-page') === pageId) link.classList.add('active');
+        });
+        if (pageId === 'admin' && isAdminLoggedIn) renderAdminTable();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-page]').forEach(el => {
+        el.addEventListener('click', (e) => { const page = el.getAttribute('data-page'); if (page) switchPage(page); });
+    });
+
+    // ---------- ВАЛИДАЦИЯ ПОЛЕЙ (телефон, email) ----------
+    function validatePhone(phone) {
+        // Очищаем от пробелов, скобок, дефисов
+        const cleaned = phone.replace(/[\s\-\(\)]/g, '');
+        // Должен начинаться с +7 и содержать 11 цифр после +7? Фактически: +7XXXXXXXXXX (11 цифр после +7)
+        // Регулярка: +7 и 10 цифр (всего 12 символов с плюсом)
+        const regex = /^\+7\d{10}$/;
+        return regex.test(cleaned);
+    }
+
+    function validateEmail(email) {
+        return email.includes('@') && email.length > 3;
+    }
+
+    function clearFieldError(fieldId, errorId) {
+        const field = document.getElementById(fieldId);
+        const errorSpan = document.getElementById(errorId);
+        if (field) field.classList.remove('error-input');
+        if (errorSpan) errorSpan.style.display = 'none';
+    }
+
+    function showFieldError(fieldId, errorId) {
+        const field = document.getElementById(fieldId);
+        const errorSpan = document.getElementById(errorId);
+        if (field) field.classList.add('error-input');
+        if (errorSpan) errorSpan.style.display = 'block';
+    }
+
+    // ---------- ФОРМА БРОНИРОВАНИЯ С ВАЛИДАЦИЕЙ ----------
+    const bookingForm = document.getElementById('ticketForm');
+    const msgBox = document.getElementById('formMessage');
+
+    // Обработчики для сброса ошибок при вводе
+    const phoneInput = document.getElementById('phone');
+    const emailInput = document.getElementById('email');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', () => clearFieldError('phone', 'phoneError'));
+    }
+    if (emailInput) {
+        emailInput.addEventListener('input', () => clearFieldError('email', 'emailError'));
+    }
+
+    bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const destination = document.getElementById('destination').value;
+        const transportType = document.getElementById('transportType').value;
+        const date = document.getElementById('date').value;
+        const passengers = document.getElementById('passengers').value;
+        const fullname = document.getElementById('fullname').value.trim();
+        let phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const notes = document.getElementById('notes').value;
+
+        let isValid = true;
+
+        // Проверка телефона
+        if (!validatePhone(phone)) {
+            showFieldError('phone', 'phoneError');
+            isValid = false;
+        } else {
+            clearFieldError('phone', 'phoneError');
+        }
+
+        // Проверка email
+        if (!validateEmail(email)) {
+            showFieldError('email', 'emailError');
+            isValid = false;
+        } else {
+            clearFieldError('email', 'emailError');
+        }
+
+        // Проверка остальных обязательных полей
+        if (!destination || !date || !fullname) {
+            msgBox.style.display = 'block';
+            msgBox.innerHTML = '❌ Заполните все обязательные поля (город, дата, ФИО)';
+            msgBox.style.backgroundColor = '#fff0e6';
+            msgBox.style.color = '#c05e3a';
+            setTimeout(() => msgBox.style.display = 'none', 3000);
+            isValid = false;
+        }
+
+        if (!isValid) return;
+
+        // Приведение телефона к единому формату (уже +7...)
+        const newBooking = { destination, transportType, date, passengers, fullname, phone, email, notes };
+        addBooking(newBooking);
+        msgBox.style.display = 'block';
+        msgBox.innerHTML = `✨ ${fullname}, заявка на билеты до "${destination}" (${transportType}) успешно сохранена! Менеджер свяжется.`;
+        msgBox.style.backgroundColor = '#e1f3e1';
+        msgBox.style.color = '#2c6e49';
+        setTimeout(() => msgBox.style.display = 'none', 4000);
+        bookingForm.reset();
+        document.getElementById('date').valueAsDate = new Date();
+        // Сбросить select города
+        document.getElementById('destination').value = '';
+        // Дополнительно очистить классы ошибок
+        clearFieldError('phone', 'phoneError');
+        clearFieldError('email', 'emailError');
+    });
+
+    // Установка минимальной даты
+    const dateInput = document.getElementById('date');
+    if (dateInput) { const today = new Date().toISOString().split('T')[0]; dateInput.min = today; dateInput.value = today; }
+
+    // Стартовая страница и обработка hash
+    if (!window.location.hash || window.location.hash === '#home') switchPage('home');
+    else { const hash = window.location.hash.slice(1); if (['home','booking','contacts','admin'].includes(hash)) switchPage(hash); else switchPage('home'); }
+    window.addEventListener('hashchange', () => { const hash = window.location.hash.slice(1); if (hash) switchPage(hash); else switchPage('home'); });
+    updateAuthUI();
+</script>
+</body>
+</html>
